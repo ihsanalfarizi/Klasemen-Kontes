@@ -118,6 +118,8 @@ summary{cursor:pointer;font-weight:600}
 <h1>Bagan Turnamen 16</h1>
 <section class="panel" id="big" aria-live="polite" aria-label="Papan skor pertandingan"></section>
 
+<section class="panel" id="ctl" aria-label="Kontrol pertandingan: pilih ikan dan skor"></section>
+
 <section class="panel" aria-label="Input peserta">
 <div class="row">
 <input id="nm" maxlength="30" placeholder="Ketik nama peserta, lalu Enter" aria-label="Nama peserta">
@@ -127,6 +129,16 @@ summary{cursor:pointer;font-weight:600}
 <button class="btn" id="all">Kosongkan semua</button>
 </div>
 <p id="msg" role="status"></p>
+</section>
+
+<section class="panel" aria-label="Link overlay">
+<div class="row">
+<input id="ovl" readonly aria-label="Link overlay" onfocus="this.select()">
+<label style="display:flex;align-items:center;gap:6px;white-space:nowrap"><input type="checkbox" id="ovt" style="flex:none;min-width:0"> Background transparan</label>
+<button class="btn main" id="ovc">Salin link</button>
+<a class="btn" id="ovo" href="overlay.html" target="_blank" rel="noopener" style="text-decoration:none">Buka overlay</a>
+</div>
+<p class="hint" style="margin:8px 0 0;font-size:14px">Tempel link ini ke Browser Source di OBS. Overlay harus dibuka di browser yang sama dengan halaman ini.</p>
 </section>
 
 <details class="panel" open>
@@ -192,7 +204,7 @@ function stats(){
 
 /* PAPAN SKOR BESAR (selalu tampil, 0-0 bila belum ada pertandingan) */
 function renderBig(){
- var box=$('#big');box.innerHTML='';
+ var box=$('#big');box.innerHTML='';var ctl=$('#ctl');ctl.innerHTML='';
  var m=sel&&sel.m,r=sel?sel.r:null;
  if(m&&(!m.a||!m.b)){sel=null;m=null;r=null}
  var has=!!m,bo=has?CFG[r].bo:0,need=has?(bo+1)>>1:0,cats=has?games(r):[];
@@ -248,10 +260,25 @@ function renderBig(){
    row.append(ac);wrap.append(row);
   })(i)}
  }
- box.append(wrap);
- box.append(el('p','note',has?(m.w?'Pemenang: '+(m.w===m.a?'kiri':'kanan'):bnote):bnote));bnote='';
+ ctl.append(wrap);
+ ctl.append(el('p','note',has?(m.w?'Pemenang: '+(m.w===m.a?'kiri':'kanan'):bnote):bnote));bnote='';
  var act=el('div','act'),cl=el('button','btn','Tutup');cl.disabled=!has;cl.onclick=function(){sel=null;refresh()};
- act.append(cl);box.append(act);
+ act.append(cl);ctl.append(act);
+ pushLive();
+}
+
+/* KIRIM STATE KE TAMPILAN LIVE (overlay.html) */
+function pushLive(){
+ var m=sel&&sel.m,r=sel?sel.r:null,o={has:false,t:Date.now()};
+ if(m){
+  var bo=CFG[r].bo,need=(bo+1)>>1,cats=games(r),done=m.g.filter(function(x){return x&&x.w}).length;
+  var gi=m.w?done-1:done,fx=m.g[gi];
+  o={has:true,t:Date.now(),title:CFG[r].t+' · BO'+bo+' (menang '+need+' game)',
+   label:m.w?'Pertandingan selesai':'Game '+(done+1)+' · '+cats[done],on:!m.w,
+   a:{n:m.a,s:m.sa,f:fx&&fx.fa?fname(m.a,fx.fa):'',w:m.w===m.a},
+   b:{n:m.b,s:m.sb,f:fx&&fx.fb?fname(m.b,fx.fb):'',w:m.w===m.b}};
+ }
+ try{localStorage.setItem('bagan16-live',JSON.stringify(o))}catch(e){}
 }
 
 /* IKAN PESERTA */
@@ -358,6 +385,14 @@ $('#shuf').onclick=function(){
 };
 $('#rst').onclick=function(){resetWin();refresh()};
 $('#all').onclick=function(){slots=new Array(16).fill(null);fish={};resetWin();msg('');refresh()};
+function ovUrl(){var u=new URL('overlay.html',location.href).href;return $('#ovt').checked?u+'?transparan':u}
+function ovSync(){var u=ovUrl();$('#ovl').value=u;$('#ovo').href=u}
+$('#ovt').onchange=ovSync;
+$('#ovc').onclick=function(){
+ var u=ovUrl(),done=function(){msg('Link overlay disalin.')},fb=function(){var i=$('#ovl');i.focus();i.select();try{document.execCommand('copy');done()}catch(e){msg('Salin manual: tekan Ctrl+C.')}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fb);else fb();
+};
+ovSync();
 load();
 refresh();
 </script>
