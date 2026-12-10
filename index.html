@@ -6,50 +6,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0205;--card:#1a060b;--ink:#f4eefc;--mute:#a99bc4;--line:#4a1522;--accent:#ff2e4d;--purple:#a23cff;--blue:#3d8bff;--gold:#ffc93c;
---grad:linear-gradient(90deg,#ff3b57,#e0183c 50%,#9b2cff);--win:linear-gradient(90deg,#ff2e4d,#b3122f);--wint:#fff;--disp:"Barlow Condensed","Arial Narrow",sans-serif;color-scheme:dark;
+:root{--bg:#4a0f86;--card:#3a0b2e;--ink:#fff;--mute:#e6cdf0;--line:#a22a63;--accent:#ff2e4d;--purple:#a23cff;--blue:#3d8bff;--gold:#ffc93c;
+--grad:linear-gradient(90deg,#ff4560,#ff2e6a 45%,#b44dff 75%,#4aa0ff);--win:linear-gradient(90deg,#ff4560,#d4153d);--wint:#fff;--disp:"Barlow Condensed","Arial Narrow",sans-serif;color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:"Barlow",system-ui,sans-serif;line-height:1.5;
-background:radial-gradient(55% 45% at 0% 0%,rgba(255,46,77,.30),transparent 65%),radial-gradient(55% 45% at 100% 0%,rgba(200,20,60,.30),transparent 65%),radial-gradient(70% 55% at 50% 100%,rgba(255,46,77,.32),transparent 70%),var(--bg);background-attachment:fixed}
+background:radial-gradient(60% 50% at 0% 0%,rgba(255,45,65,.85),transparent 70%),radial-gradient(60% 50% at 100% 0%,rgba(50,125,255,.80),transparent 70%),radial-gradient(70% 55% at 0% 100%,rgba(235,30,70,.70),transparent 70%),radial-gradient(70% 55% at 100% 100%,rgba(165,60,255,.80),transparent 70%),var(--bg);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0 0 auto;height:3px;background:var(--grad);z-index:5}
 main{max-width:1200px;margin:0 auto;padding:24px 16px 48px}
 .hint{color:var(--mute);margin:0 0 16px}
-.panel{background:rgba(26,6,11,.86);border:1px solid rgba(255,46,77,.4);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 0 22px rgba(255,46,77,.12)}
+.panel{background:rgba(60,8,52,.80);border:1px solid rgba(255,90,110,.75);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 0 24px rgba(255,60,90,.35)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input,textarea,select{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;background:#0b0305;color:var(--ink)}
+input,textarea,select{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;background:#2b0724;color:var(--ink)}
 input{flex:1;min-width:140px}
 select{min-width:0;max-width:100%}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:default;opacity:.55}
-.btn{border:1px solid rgba(255,46,77,.55);background:rgba(255,46,77,.08);color:var(--ink);padding:8px 14px;border-radius:8px;transition:background .15s,box-shadow .15s}
-.btn:hover:not(:disabled){background:rgba(255,46,77,.22);box-shadow:0 0 12px rgba(255,46,77,.35)}
-.btn.main{background:linear-gradient(135deg,#ff2e4d,#b3122f);border-color:transparent;color:#fff;font-weight:700}
+.btn{border:1px solid rgba(255,110,130,.8);background:rgba(255,60,90,.18);color:var(--ink);padding:8px 14px;border-radius:8px;transition:background .15s,box-shadow .15s}
+.btn:hover:not(:disabled){background:rgba(255,60,90,.4);box-shadow:0 0 14px rgba(255,80,110,.5)}
+.btn.main{background:linear-gradient(135deg,#ff4560,#d4153d);border-color:transparent;color:#fff;font-weight:700}
 .btn.main:hover:not(:disabled){background:linear-gradient(135deg,#ff4a64,#d0173a);box-shadow:0 0 14px rgba(255,46,77,.45)}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #msg{color:var(--gold);min-height:1.4em;margin:8px 0 0;font-size:14px}
 summary{cursor:pointer;font-weight:700;font-family:var(--disp);font-style:italic;text-transform:uppercase;letter-spacing:.04em;font-size:18px}
 
 /* PAPAN SKOR BESAR: ukuran selalu tetap */
-#big{border:2px solid transparent;background:linear-gradient(#1a060b,#1a060b) padding-box,var(--grad) border-box;box-shadow:0 0 30px rgba(255,46,77,.28)}
+#big{border:2px solid transparent;background:linear-gradient(#3a0b2e,#3a0b2e) padding-box,var(--grad) border-box;box-shadow:0 0 30px rgba(255,46,77,.28)}
 .bt{font-family:var(--disp);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:16px;color:#ffd6dc;text-align:center;margin-bottom:8px;min-height:24px}
 .rar{display:flex;justify-content:center;margin-bottom:8px;min-height:30px;align-items:center}
 .rt{border:1px solid var(--line);border-radius:999px;padding:1px 16px;font-family:var(--disp);font-style:italic;font-size:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-.rt.on{background:linear-gradient(90deg,#ff2e4d,#b3122f);border-color:transparent;color:#fff;box-shadow:0 0 14px rgba(255,46,77,.5)}
+.rt.on{background:linear-gradient(90deg,#ff4560,#d4153d);border-color:transparent;color:#fff;box-shadow:0 0 14px rgba(255,46,77,.5)}
 .bg{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
-.bp{--sc:#ff4d63;border:1px solid rgba(255,77,99,.55);border-radius:12px;text-align:center;background:linear-gradient(180deg,rgba(255,46,77,.10),#0b0305 70%);min-width:0;min-height:90px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 0 26px rgba(255,46,77,.10)}
-.bg .bp:last-child{--sc:#4a9bff;border-color:rgba(61,139,255,.6);background:linear-gradient(180deg,rgba(61,139,255,.12),#0b0305 70%);box-shadow:inset 0 0 26px rgba(61,139,255,.12)}
-.bp.bw{background:linear-gradient(135deg,#ff2e4d,#b3122f);color:#fff;border-color:transparent;box-shadow:0 0 22px rgba(255,46,77,.45)}
+.bp{--sc:#ff7487;border:1px solid rgba(255,110,130,.8);border-radius:12px;text-align:center;background:linear-gradient(180deg,rgba(255,60,85,.45),#3a0a2e 85%);min-width:0;min-height:112px;padding:8px 32px;display:flex;flex-direction:row;align-items:center;gap:24px;box-shadow:inset 0 0 26px rgba(255,46,77,.10)}
+.bx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.bg .bp:last-child{--sc:#7bb8ff;border-color:rgba(110,175,255,.85);background:linear-gradient(180deg,rgba(61,139,255,.5),#1c0b4a 85%);box-shadow:inset 0 0 26px rgba(61,139,255,.12)}
+.bp.bw{background:linear-gradient(135deg,#ff4560,#d4153d);color:#fff;border-color:transparent;box-shadow:0 0 22px rgba(255,46,77,.45)}
 .bg .bp.bw:last-child{background:linear-gradient(135deg,#a23cff,#3d8bff);box-shadow:0 0 22px rgba(61,139,255,.5)}
-.bs{font-family:var(--disp);font-style:italic;font-size:clamp(38px,6vw,56px);font-weight:800;line-height:1;color:var(--sc)}
-.bf{margin-top:4px;font-size:clamp(14px,2.2vw,18px);font-weight:700;line-height:1.2;overflow-wrap:anywhere;color:var(--ink);min-height:1.3em;display:flex;align-items:center;justify-content:center}
-.bf.empty{color:var(--mute);font-weight:400}
+.bs{flex:none;min-width:1ch;padding:0 .12em 0 .06em;font-family:var(--disp);font-style:italic;font-size:clamp(54px,7.5vw,84px);font-weight:800;line-height:1;color:#fff;text-shadow:0 0 10px var(--sc),0 0 24px var(--sc),0 2px 0 rgba(0,0,0,.35)}
+.bf{align-self:center;max-width:100%;margin-top:6px;padding:1px 14px;border-radius:8px;background:rgba(0,0,0,.4);font-family:var(--disp);font-weight:800;font-size:clamp(18px,2.6vw,26px);letter-spacing:.02em;text-transform:uppercase;line-height:1.2;overflow-wrap:anywhere;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7);min-height:1.3em;display:flex;align-items:center;justify-content:center}
+.bf.empty{background:none;text-shadow:none;color:var(--mute);font-weight:400}
 .bp.bw .bs,.bp.bw .bf{color:#fff}
 .bv{font-family:var(--disp);font-style:italic;font-weight:800;font-size:22px;color:var(--gold)}
 #ctl{padding:10px 12px}
 .gwrap{margin:0}
-.gm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin-bottom:4px;background:#0b0305;font-size:14px}
+.gm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin-bottom:4px;background:#2b0724;font-size:14px}
 .gm select{padding:3px 8px;font-size:13px}
 .gm .btn{padding:3px 10px;min-height:0;font-size:13px}
 .gl{font-family:var(--disp);font-style:italic;font-weight:800;font-size:16px;text-transform:uppercase;color:var(--gold)}.gc{color:var(--mute);font-size:14px}.gf{font-weight:800;color:var(--accent)}
@@ -65,7 +66,7 @@ summary{cursor:pointer;font-weight:700;font-family:var(--disp);font-style:italic
 .third-wrap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:8px}
 .round h3{font-family:var(--disp);font-style:italic;text-transform:uppercase;letter-spacing:.02em;font-size:15px;font-weight:800;color:var(--gold);white-space:nowrap;margin:0;text-align:center;text-shadow:0 0 12px rgba(255,201,60,.35)}
 .matches{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:10px}
-.match{position:relative;border:1px solid rgba(255,46,77,.5);border-radius:8px;background:rgba(26,6,11,.92);overflow:hidden}
+.match{position:relative;border:1px solid rgba(255,100,120,.8);border-radius:8px;background:rgba(60,8,52,.88);overflow:hidden}
 .match.ok{cursor:pointer}
 .match.ok:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(255,201,60,.4)}
 .match.sel{outline:2px solid var(--accent);box-shadow:0 0 16px rgba(255,46,77,.55)}
@@ -89,15 +90,15 @@ summary{cursor:pointer;font-weight:700;font-family:var(--disp);font-style:italic
 
 /* IKAN PESERTA */
 .fgrid{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:440px;overflow-y:auto}
-.fc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#0b0305;min-width:0}
-.fc .fno{flex:none;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:linear-gradient(135deg,#ff2e4d,#b3122f);color:#fff;font-size:12px;font-weight:800}
+.fc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#2b0724;min-width:0}
+.fc .fno{flex:none;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:linear-gradient(135deg,#ff4560,#d4153d);color:#fff;font-size:12px;font-weight:800}
 .fc b{flex:none;width:120px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fc small{flex:none;color:var(--mute);font-size:12px;min-width:34px}
 .fc input{flex:none;width:150px;min-width:0;padding:3px 8px;font-size:12px}
 .fc .btn{padding:2px 9px;min-height:0;font-size:13px}
 .fc .x{min-height:22px;padding:0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:3px;flex:1 1 200px}
-.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:5px;font-size:12px;background:#0b0305;overflow:hidden}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:5px;font-size:12px;background:#2b0724;overflow:hidden}
 .chip .cn{border:0;background:transparent;color:var(--ink);padding:1px 5px;min-height:0;font-size:12px;font-weight:600;cursor:pointer;overflow-wrap:anywhere;text-align:left}
 .chip .cn small{margin-left:3px;font-size:9px;font-weight:700;opacity:.9;min-width:0}
 .chip .cx{border:0;background:transparent;color:var(--mute);padding:0 4px;min-height:0;font-size:12px;line-height:1;cursor:pointer;align-self:stretch}
@@ -154,18 +155,19 @@ var CATS=['SC rarity 1-5m','SC rarity 5-10m','Forgotten','SC rarity bebas'];
 var G3=[CATS[0],CATS[1],CATS[2]],G5=[CATS[0],CATS[2],CATS[1],CATS[2],CATS[3]];
 var CFG=[{t:'Babak 16 besar',bo:3},{t:'Perempat final',bo:3},{t:'Semifinal',bo:3},{t:'Final',bo:5},{t:'Juara 3',bo:5}];
 function games(r){return CFG[r].bo===3?G3:G5}
-var KEY='bagan16-v2',slots=[],fish={},rounds=[],sel=null,bnote='',fsig='';
+var KEY='bagan16-v2',slots=[],fish={},rounds=[],sel=null,bnote='',fsig='',seeded=false;
 for(var i=0;i<16;i++)slots.push(null);
 [8,4,2,1,1].forEach(function(n){var r=[];for(var k=0;k<n;k++)r.push({a:null,b:null,w:null,g:[]});rounds.push(r)});
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify({s:slots,f:fish,m:rounds.map(function(rd){return rd.map(function(m){return{g:m.g,a:m.pa,b:m.pb}})})}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s:slots,c:seeded,f:fish,m:rounds.map(function(rd){return rd.map(function(m){return{g:m.g,a:m.pa,b:m.pb,o:m.wo||null}})})}))}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
  if(Array.isArray(d.s)&&d.s.length===16)slots=d.s;
+ seeded=!!d.c;
  fish=d.f||{};Object.keys(fish).forEach(function(p){fish[p].forEach(function(f){if(f.c===CATS[3])f.c=''})});
- (d.m||[]).forEach(function(rd,r){rd.forEach(function(x,i){var m=rounds[r]&&rounds[r][i];if(m){m.g=x.g||[];m.pa=x.a;m.pb=x.b}})});
+ (d.m||[]).forEach(function(rd,r){rd.forEach(function(x,i){var m=rounds[r]&&rounds[r][i];if(m){m.g=x.g||[];m.pa=x.a;m.pb=x.b;m.wo=x.o||null}})});
 }catch(e){}}
 function msg(t){$('#msg').textContent=t||''}
-function lose(m){return m.w?(m.w===m.a?m.b:m.a):null}
+function lose(m){return m.w&&!m.bye?(m.w===m.a?m.b:m.a):null}
 function uid(){return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 
 /* ikan */
@@ -181,10 +183,18 @@ function refresh(){
   if(r===0){m.a=slots[2*i];m.b=slots[2*i+1]}
   else if(r===4){m.a=lose(rounds[2][0]);m.b=lose(rounds[2][1])}
   else{m.a=rounds[r-1][2*i].w;m.b=rounds[r-1][2*i+1].w}
-  if(m.pa!==m.a||m.pb!==m.b){m.g=[];m.pa=m.a;m.pb=m.b}
+  if(m.pa!==m.a||m.pb!==m.b){m.g=[];m.wo=null;m.pa=m.a;m.pb=m.b}
   var need=(CFG[r].bo+1)>>1;
   m.sa=0;m.sb=0;m.g.forEach(function(x){if(x&&x.w==='a')m.sa++;else if(x&&x.w==='b')m.sb++});
-  m.w=!m.a||!m.b?null:m.sa>=need?m.a:m.sb>=need?m.b:null;
+  var da,db;
+  if(r===0){da=seeded&&!slots[2*i];db=seeded&&!slots[2*i+1]}
+  else if(r===4){var s0=rounds[2][0],s1=rounds[2][1];da=!!(s0.dead||s0.nl);db=!!(s1.dead||s1.nl)}
+  else{da=seeded&&rounds[r-1][2*i].dead;db=seeded&&rounds[r-1][2*i+1].dead}
+  m.da=da;m.db=db;m.dead=da&&db;
+  m.wok=!!m.wo&&!!m.a&&!!m.b;m.nl=da||db||m.wok;
+  m.bye=!m.dead&&((!!m.a&&!m.b&&db)||(!m.a&&!!m.b&&da));
+  m.w=m.bye?(m.a||m.b):!m.a||!m.b?null:m.sa>=need?m.a:m.sb>=need?m.b:null;
+  if(m.wok){m.bye=true;m.w=m.wo==='a'?m.b:m.a}
  })});
  save();render();
 }
@@ -208,13 +218,15 @@ function renderBig(){
  var has=!!m,bo=has?CFG[r].bo:0,need=has?(bo+1)>>1:0,cats=has?games(r):[];
  box.append(el('div','bt',has?CFG[r].t+' · BO'+bo+' (menang '+need+' game)':'Belum ada pertandingan dipilih'));
  var done=has?m.g.filter(function(x){return x&&x.w}).length:0;
- var rb=el('div','rar'),rt=el('span','rt'+(has&&!m.w?' on':''),!has?'—':m.w?'Pertandingan selesai':'Game '+(done+1)+' · '+cats[done]);
+ var rb=el('div','rar'),rt=el('span','rt'+(has&&!m.w?' on':''),!has?'—':m.wok?'Menang BYE (lawan tidak hadir)':m.w?'Pertandingan selesai':'Game '+(done+1)+' · '+cats[done]);
  rb.append(rt);box.append(rb);
  var g=el('div','bg');
  ['a','b'].forEach(function(k,idx){
   var c=el('div','bp'+(has&&m.w&&m.w===m[k]?' bw':'')+(has?'':' dim'));
   var gi=m&&m.w?done-1:done,fx=has?m.g[gi]:null,fk=k==='a'?'fa':'fb',fn=fx&&fx[fk]?fname(m[k],fx[fk]):'';
-  c.append(el('div','bs',has?String(k==='a'?m.sa:m.sb):'0'),el('div','bf'+(fn?'':' empty'),fn||'—'));
+  var bx=el('div','bx');bx.append(el('div','bf'+(fn?'':' empty'),fn||'—'));
+  var sc=el('div','bs',has?String(k==='a'?m.sa:m.sb):'0');
+  if(idx===0)c.append(bx,sc);else c.append(sc,bx);
   g.append(c);if(idx===0)g.append(el('div','bv','VS'));
  });
  box.append(g);
@@ -250,6 +262,17 @@ function renderBig(){
    row.append(ac);wrap.append(row);
   })(i)}
  }
+ if(has){
+  var wr=el('div','gm'),wa=el('div','ga');
+  if(m.wok){
+   wr.append(el('span','gl','BYE'),el('span','gc',(m.wo==='a'?m.a:m.b)+' tidak hadir, '+(m.wo==='a'?m.b:m.a)+' maju'));
+   var cb=el('button','btn','Batalkan BYE');cb.onclick=function(){m.wo=null;refresh()};wa.append(cb);
+  }else if(!m.w&&!m.g.length){
+   wr.append(el('span','gl','BYE'),el('span','gc','Peserta tidak hadir?'));
+   ['a','b'].forEach(function(k){var b=el('button','btn',m[k]+' tidak hadir');b.onclick=function(){m.wo=k;refresh()};wa.append(b)});
+  }
+  if(wa.childNodes.length){wr.append(wa);wrap.append(wr)}
+ }
  ctl.append(wrap);
  ctl.append(el('p','note',has?(m.w?'Pemenang: '+(m.w===m.a?'kiri':'kanan'):bnote):bnote));bnote='';
  var act=el('div','act'),cl=el('button','btn','Tutup');cl.disabled=!has;cl.onclick=function(){sel=null;refresh()};
@@ -264,7 +287,7 @@ function pushLive(){
   var bo=CFG[r].bo,need=(bo+1)>>1,cats=games(r),done=m.g.filter(function(x){return x&&x.w}).length;
   var gi=m.w?done-1:done,fx=m.g[gi];
   o={has:true,t:Date.now(),title:CFG[r].t+' · BO'+bo+' (menang '+need+' game)',
-   label:m.w?'Pertandingan selesai':'Game '+(done+1)+' · '+cats[done],on:!m.w,
+   label:m.wok?'Menang BYE (lawan tidak hadir)':m.w?'Pertandingan selesai':'Game '+(done+1)+' · '+cats[done],on:!m.w,
    a:{n:m.a,s:m.sa,f:fx&&fx.fa?fname(m.a,fx.fa):'',w:m.w===m.a},
    b:{n:m.b,s:m.sb,f:fx&&fx.fb?fname(m.b,fx.fb):'',w:m.w===m.b}};
  }
@@ -315,7 +338,7 @@ function renderFish(force){
   var doAdd=function(){fishCut=false;addFish(p,inp.value);if(fishCut)msg('Maksimal '+FMAX+' ikan per peserta, sebagian tidak ditambahkan.');refresh()};
   go.onclick=doAdd;inp.addEventListener('keydown',function(e){if(e.key==='Enter')doAdd()});
   c.append(inp,go);
-  if(!started){var xb=el('button','x','×');xb.title='Hapus peserta';xb.setAttribute('aria-label','Hapus peserta '+p);xb.onclick=function(){var l=slots.filter(function(z){return z&&z!==p});slots=l.concat(new Array(16-l.length).fill(null));delete fish[p];refresh()};c.append(xb)}
+  if(!started){var xb=el('button','x','×');xb.title='Hapus peserta';xb.setAttribute('aria-label','Hapus peserta '+p);xb.onclick=function(){if(seeded)slots[si]=null;else{var l=slots.filter(function(z){return z&&z!==p});slots=l.concat(new Array(16-l.length).fill(null))}delete fish[p];refresh()};c.append(xb)}
   box.append(c);
  });
  if(keep){var n=box.querySelector('input[data-owner]');var all=box.querySelectorAll('input[data-owner]');for(var i=0;i<all.length;i++)if(all[i].dataset.owner===keep){all[i].focus();break}}
@@ -345,12 +368,13 @@ function render(){
       sl.ondrop=function(e){e.preventDefault();var f=parseInt(e.dataTransfer.getData('text/plain'),10);if(isNaN(f)||f===idx)return;var tmp=slots[f];slots[f]=slots[idx];slots[idx]=tmp;refresh()};
      }
     }
-    if(!n){sl.classList.add('empty');b.textContent=r===0?'Slot '+(2*mi+ki+1)+' kosong':'Menunggu';b.disabled=true;sl.append(b)}
+    if(!n){sl.classList.add('empty');b.textContent=(ki===0?m.da:m.db)?'BYE':r===0?'Slot '+(2*mi+ki+1)+' kosong':'Menunggu';b.disabled=true;sl.append(b)}
     else{
      b.textContent=n;
      if(m.w===n)sl.classList.add('win');else if(m.w)sl.classList.add('lose');
      sl.append(b);
      if(m.g.length)sl.append(el('span','sc',String(k==='a'?m.sa:m.sb)));
+     if(m.wok&&m.wo===k)sl.append(el('span','sc','ABSEN'));
      if(r===0&&!started){var x=el('button','x','×');x.setAttribute('aria-label','Hapus '+n);x.onclick=function(e){e.stopPropagation();delete fish[n];slots[2*mi+ki]=null;refresh()};sl.append(x)}
     }
     box.append(sl);
@@ -369,16 +393,23 @@ function add(){
  if(i<0){msg('Bagan sudah penuh (16 peserta).');return}
  slots[i]=v;$('#nm').value='';msg('');refresh();$('#nm').focus();
 }
-function resetWin(){rounds.forEach(function(rd){rd.forEach(function(m){m.g=[]})});sel=null}
+function resetWin(){rounds.forEach(function(rd){rd.forEach(function(m){m.g=[];m.wo=null})});sel=null}
 $('#add').onclick=add;
 $('#nm').addEventListener('keydown',function(e){if(e.key==='Enter')add()});
 $('#shuf').onclick=function(){
- var l=slots.filter(Boolean);
+ var l=slots.filter(Boolean),n=l.length;
  for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}
- slots=l.concat(new Array(16-l.length).fill(null));resetWin();msg('');refresh();
+ /* sebar: tiap pertandingan diisi 1 orang dulu, sisanya jadi pasangan; slot kosong = BYE (langsung maju) */
+ var ns=new Array(16).fill(null),ord=[0,4,2,6,1,5,3,7],k;
+ for(k=0;k<n&&k<8;k++)ns[2*ord[k]]=l[k];
+ for(k=8;k<n;k++)ns[2*ord[k-8]+1]=l[k];
+ slots=ns;seeded=true;resetWin();
+ var by=0;for(k=0;k<8;k++)if(!!ns[2*k]!==!!ns[2*k+1])by++;
+ msg(by?'Diacak. '+by+' peserta langsung maju (BYE) karena belum ada lawan.':'Posisi diacak.');
+ refresh();
 };
 $('#rst').onclick=function(){resetWin();refresh()};
-$('#all').onclick=function(){slots=new Array(16).fill(null);fish={};resetWin();msg('');refresh()};
+$('#all').onclick=function(){slots=new Array(16).fill(null);seeded=false;fish={};resetWin();msg('');refresh()};
 function ovUrl(){var u=new URL('overlay.html',location.href).href;return $('#ovt').checked?u+'?transparan':u}
 function ovSync(){var u=ovUrl();$('#ovl').value=u;$('#ovo').href=u}
 $('#ovt').onchange=ovSync;
