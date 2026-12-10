@@ -37,29 +37,30 @@ button:disabled{cursor:default;opacity:.6}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #msg{color:var(--accent);min-height:1.4em;margin:8px 0 0;font-size:14px}
 summary{cursor:pointer;font-weight:600}
-summary .champ{margin-left:12px}
 
 /* PAPAN SKOR BESAR: ukuran selalu tetap */
 #big{border-color:var(--accent);border-width:2px}
 .bt{font-size:14px;color:var(--mute);font-weight:600;text-align:center;margin-bottom:8px;min-height:21px}
-.cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px;min-height:56px;align-content:flex-start}
-.cat{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;color:var(--mute)}
-.cat.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.rar{display:flex;justify-content:center;margin-bottom:6px;min-height:28px;align-items:center}
+.rt{border:1px solid var(--line);border-radius:999px;padding:1px 14px;font-size:14px;font-weight:700;color:var(--mute)}
+.rt.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .bg{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
-.bp{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;background:var(--bg);min-width:0;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.bp{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:var(--bg);min-width:0;min-height:84px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center}
 .bp.bw{background:var(--win);color:var(--wint)}
 .bp.dim .bn{color:var(--mute)}
-.bn{font-size:clamp(18px,4vw,30px);font-weight:800;overflow-wrap:anywhere;min-height:2.4em;display:flex;align-items:center;justify-content:center}
-.bs{font-size:clamp(56px,16vw,120px);font-weight:800;line-height:1.1;color:var(--accent)}
-.bp.bw .bs{color:var(--wint)}
+.bn{font-size:clamp(14px,2.5vw,20px);font-weight:800;overflow-wrap:anywhere;min-height:1.8em;display:flex;align-items:center;justify-content:center}
+.bs{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1;color:var(--accent)}
+.bf{margin-top:4px;font-size:clamp(14px,2.2vw,18px);font-weight:700;line-height:1.2;overflow-wrap:anywhere;color:var(--ink);min-height:1.3em;display:flex;align-items:center;justify-content:center}
+.bf.empty{color:var(--mute);font-weight:400}
+.bp.bw .bs,.bp.bw .bf{color:var(--wint)}
 .bv{font-weight:800;color:var(--mute)}
-.gwrap{height:250px;overflow-y:auto;margin-top:8px;padding-right:2px}
+.gwrap{height:110px;overflow-y:auto;margin-top:8px;padding-right:2px}
 .gm{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}
 .gl{font-weight:600}.gc{color:var(--mute);font-size:14px}.gf{font-weight:800;color:var(--accent)}
 .ga{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .note{color:var(--accent);margin:8px 0 0;height:1.4em;text-align:center}
-.idle{color:var(--mute);text-align:center;margin:0;padding:24px 8px;font-size:clamp(16px,3vw,20px)}
-.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.idle{color:var(--mute);text-align:center;margin:0;padding:8px;font-size:14px}
+.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 
 /* BAGAN */
 .scroll{overflow-x:auto;padding:8px 0 16px}
@@ -88,39 +89,34 @@ summary .champ{margin-left:12px}
 .sl[draggable=true]{cursor:grab}
 .sl.over{outline:2px dashed var(--accent);outline-offset:-2px}
 
-/* IKAN HARI INI */
-.today{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.tc h3{font-size:14px;margin:0 0 6px;color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;background:var(--bg)}
-.chip small{color:var(--mute)}
-.chip.used{opacity:.45;text-decoration:line-through}
-
 /* IKAN PESERTA */
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
-.fc{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
-.fc h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
-.fc h3 small{color:var(--mute);font-weight:400}
-.fc .row{margin-bottom:8px}
-.fr{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
-.fr span.fn{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
-.fr select{padding:6px 8px;font-size:14px}
-.fr.u .fn{text-decoration:line-through;color:var(--mute)}
-.fr .x{min-height:32px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;margin-top:10px;align-items:start}
+.fc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);min-width:0}
+.fh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fh b{font-size:14px;overflow-wrap:anywhere}
+.fh small{color:var(--mute);font-size:12px}
+.fh input{flex:1;min-width:120px;padding:4px 8px;font-size:13px}
+.fh .btn{padding:4px 10px;min-height:0;font-size:13px}
+.fh .x{min-height:24px;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;font-size:13px;background:var(--bg);overflow:hidden}
+.chip .cn{border:0;background:transparent;color:var(--ink);padding:2px 6px;min-height:0;font-size:13px;font-weight:600;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.chip .cn small{margin-left:4px;font-size:10px;font-weight:700;opacity:.9}
+.chip .cx{border:0;background:transparent;color:var(--mute);padding:0 5px;min-height:0;font-size:13px;line-height:1;cursor:pointer;align-self:stretch}
+.chip .cx:hover{color:var(--accent)}
+.chip.r1{border-color:#4aa3ff;background:rgba(74,163,255,.16)}
+.chip.r2{border-color:#e6b422;background:rgba(230,180,34,.16)}
+.chip.r3{border-color:#b06cff;background:rgba(176,108,255,.18)}
+.chip.u{opacity:.45}.chip.u .cn{text-decoration:line-through;cursor:default}
+.legend{font-size:12px;color:var(--mute);margin:6px 0 0}
+.legend i{font-style:normal;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin:0 2px}
+.legend i.r1{border-color:#4aa3ff}.legend i.r2{border-color:#e6b422}.legend i.r3{border-color:#b06cff}
 </style>
 </head>
 <body>
 <main>
 <h1>Bagan Turnamen 16</h1>
-<section class="panel" id="today" aria-label="Ikan hari ini"></section>
-<p class="hint">Papan skor besar ada di atas. Klik sebuah pertandingan di bagan untuk menampilkannya. Data tersimpan otomatis di browser ini.</p>
 <section class="panel" id="big" aria-live="polite" aria-label="Papan skor pertandingan"></section>
-
-<details class="panel" aria-label="Papan skor">
-<summary>Papan skor <span class="champ" id="ch"></span></summary>
-<div class="stats" style="margin-top:12px"><span id="st"></span></div>
-<div class="sb" id="sb"></div>
-</details>
 
 <section class="panel" aria-label="Input peserta">
 <div class="row">
@@ -135,7 +131,7 @@ summary .champ{margin-left:12px}
 
 <details class="panel" open>
 <summary>Ikan tiap peserta &amp; rarity</summary>
-<p class="hint" style="margin:8px 0 0">Tiap peserta memasukkan ikan yang dibawa (pisahkan dengan koma atau Enter untuk banyak sekaligus). Rarity dipilih lewat menu di sebelah nama ikan. Ikan yang sudah dipakai di sebuah game tidak bisa dipakai lagi dan tidak bisa dihapus.</p>
+<p class="legend">Ketik nama ikan (banyak sekaligus pisah koma), lalu <b>klik ikan</b> untuk ganti rarity: <i>abu</i> = bebas, <i class="r1">1-5</i> = 1-5m, <i class="r2">5-10</i> = 5-10m, <i class="r3">F</i> = Forgotten. Ikan yang sudah dipakai tidak bisa diubah/dihapus.</p>
 <div class="fgrid" id="fp"></div>
 </details>
 
@@ -155,7 +151,7 @@ for(var i=0;i<16;i++)slots.push(null);
 function save(){try{localStorage.setItem(KEY,JSON.stringify({s:slots,f:fish,m:rounds.map(function(rd){return rd.map(function(m){return{g:m.g,a:m.pa,b:m.pb}})})}))}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
  if(Array.isArray(d.s)&&d.s.length===16)slots=d.s;
- fish=d.f||{};
+ fish=d.f||{};Object.keys(fish).forEach(function(p){fish[p].forEach(function(f){if(f.c===CATS[3])f.c=''})});
  (d.m||[]).forEach(function(rd,r){rd.forEach(function(x,i){var m=rounds[r]&&rounds[r][i];if(m){m.g=x.g||[];m.pa=x.a;m.pb=x.b}})});
 }catch(e){}}
 function msg(t){$('#msg').textContent=t||''}
@@ -168,7 +164,7 @@ function findFish(p,id){var l=fishOf(p);for(var i=0;i<l.length;i++)if(l[i].id===
 function fname(p,id){var f=findFish(p,id);return f?f.n:'?'}
 function used(){var u={};rounds.forEach(function(rd){rd.forEach(function(m){m.g.forEach(function(x){if(x){if(x.fa)u[x.fa]=1;if(x.fb)u[x.fb]=1}})})});return u}
 function players(){return slots.filter(Boolean)}
-function availFor(p,cat,cur){var u=used();return fishOf(p).filter(function(f){return f.c===cat&&(!u[f.id]||f.id===cur)})}
+function availFor(p,cat,cur){var u=used(),free=cat===CATS[3];return fishOf(p).filter(function(f){return(free||f.c===cat)&&(!u[f.id]||f.id===cur)})}
 
 function refresh(){
  rounds.forEach(function(rd,r){rd.forEach(function(m,i){
@@ -201,13 +197,14 @@ function renderBig(){
  if(m&&(!m.a||!m.b)){sel=null;m=null;r=null}
  var has=!!m,bo=has?CFG[r].bo:0,need=has?(bo+1)>>1:0,cats=has?games(r):[];
  box.append(el('div','bt',has?CFG[r].t+' · BO'+bo+' (menang '+need+' game)':'Belum ada pertandingan dipilih'));
- var done=has?m.g.filter(function(x){return x&&x.w}).length:0,cs=el('div','cats');
- for(var q=0;q<bo;q++)cs.append(el('span','cat'+(!m.w&&q===done?' on':''),'Game '+(q+1)+': '+cats[q]));
- box.append(cs);
+ var done=has?m.g.filter(function(x){return x&&x.w}).length:0;
+ var rb=el('div','rar'),rt=el('span','rt'+(has&&!m.w?' on':''),!has?'—':m.w?'Pertandingan selesai':'Game '+(done+1)+' · '+cats[done]);
+ rb.append(rt);box.append(rb);
  var g=el('div','bg');
  ['a','b'].forEach(function(k,idx){
   var c=el('div','bp'+(has&&m.w&&m.w===m[k]?' bw':'')+(has?'':' dim'));
-  c.append(el('div','bn',has?m[k]:(idx===0?'Peserta A':'Peserta B')),el('div','bs',has?String(k==='a'?m.sa:m.sb):'0'));
+  var gi=m&&m.w?done-1:done,fx=has?m.g[gi]:null,fk=k==='a'?'fa':'fb',fn=fx&&fx[fk]?fname(m[k],fx[fk]):'';
+  c.append(el('div','bs',has?String(k==='a'?m.sa:m.sb):'0'),el('div','bf'+(fn?'':' empty'),fn||'—'));
   g.append(c);if(idx===0)g.append(el('div','bv','VS'));
  });
  box.append(g);
@@ -218,12 +215,12 @@ function renderBig(){
   var u=used();
   for(var i=0;i<bo&&(i<done||(i===done&&!m.w));i++){(function(i){
    var x=m.g[i],row=el('div','gm'),ac=el('div','ga'),cat=cats[i];
-   row.append(el('span','gl','Game '+(i+1)),el('span','gc',cat));
+   row.append(el('span','gl','Game '+(i+1)));
    if(!x||!x.fa||!x.fb){
     var mk=function(key,pl){
-     var s=el('select');s.setAttribute('aria-label','Ikan '+pl+' game '+(i+1));
+     var s=el('select');s.setAttribute('aria-label','Ikan '+(key==='fa'?'kiri':'kanan')+' game '+(i+1));
      var cur=(x&&x[key])||'';
-     var o0=el('option','','— ikan '+pl+' —');o0.value='';s.append(o0);
+     var o0=el('option','','— ikan '+(key==='fa'?'kiri':'kanan')+' —');o0.value='';s.append(o0);
      availFor(pl,cat,cur).forEach(function(f){var o=el('option','',f.n);o.value=f.id;if(f.id===cur)o.selected=true;s.append(o)});
      s.addEventListener('change',function(){
       var c=m.g[i]||{fa:'',fb:'',w:null};c[key]=s.value;
@@ -236,43 +233,25 @@ function renderBig(){
     var rnd=el('button','btn','Undi');
     rnd.onclick=function(){
      var la=availFor(m.a,cat,''),lb=availFor(m.b,cat,'');
-     if(!la.length||!lb.length){bnote='Ikan '+cat+' belum tersedia untuk '+(!la.length?m.a:m.b)+'.';renderBig();return}
+     if(!la.length||!lb.length){bnote='Ikan belum tersedia untuk '+(!la.length?'kiri':'kanan')+'.';renderBig();return}
      m.g[i]={fa:la[Math.floor(Math.random()*la.length)].id,fb:lb[Math.floor(Math.random()*lb.length)].id,w:null};
      refresh();
     };
     ac.append(rnd);
    }else{
-    row.append(el('span','gf',m.a+': '+fname(m.a,x.fa)),el('span','gc','vs'),el('span','gf',m.b+': '+fname(m.b,x.fb)));
-    if(x.w){ac.append(el('span','gc','Menang: '+m[x.w]));
+    row.append(el('span','gf',fname(m.a,x.fa)),el('span','gc','vs'),el('span','gf',fname(m.b,x.fb)));
+    if(x.w){ac.append(el('span','gc','Menang: '+(x.w==='a'?'kiri':'kanan')));
      if(i===done-1){var ul=el('button','btn','Ulang');ul.onclick=function(){x.w=null;refresh()};ac.append(ul)}}
-    else{['a','b'].forEach(function(k){var b=el('button','btn',m[k]+' menang');b.onclick=function(){x.w=k;refresh()};ac.append(b)});
+    else{['a','b'].forEach(function(k){var b=el('button','btn',(k==='a'?'Kiri':'Kanan')+' menang');b.onclick=function(){x.w=k;refresh()};ac.append(b)});
      var gi=el('button','btn','Ganti ikan');gi.onclick=function(){m.g.length=i;refresh()};ac.append(gi)}
    }
    row.append(ac);wrap.append(row);
   })(i)}
  }
  box.append(wrap);
- box.append(el('p','note',has?(m.w?'Pemenang: '+m.w:bnote):bnote));bnote='';
+ box.append(el('p','note',has?(m.w?'Pemenang: '+(m.w===m.a?'kiri':'kanan'):bnote):bnote));bnote='';
  var act=el('div','act'),cl=el('button','btn','Tutup');cl.disabled=!has;cl.onclick=function(){sel=null;refresh()};
  act.append(cl);box.append(act);
-}
-
-/* IKAN HARI INI */
-function renderToday(){
- var t=$('#today');t.innerHTML='';var u=used();
- t.append(el('h2','t','Ikan hari ini'));
- var g=el('div','today'),ps=players();
- CATS.concat(['']).forEach(function(c){
-  var box=el('div','tc');box.append(el('h3','',c||'Rarity belum dipilih'));
-  var w=el('div','chips'),n=0;
-  ps.forEach(function(p){fishOf(p).forEach(function(f){
-   if(f.c!==c)return;n++;
-   var ch=el('span','chip'+(u[f.id]?' used':''),f.n+' ');ch.append(el('small','','('+p+')'));w.append(ch);
-  })});
-  if(!n){if(!c)return;w.append(el('span','gc','Belum ada ikan'))}
-  box.append(w);g.append(box);
- });
- t.append(g);
 }
 
 /* IKAN PESERTA */
@@ -287,49 +266,42 @@ function addFish(p,txt){
  return n;
 }
 function renderFish(force){
- var u=used(),sig=JSON.stringify([slots,fish,Object.keys(u)]);
+ var u=used(),sig=JSON.stringify([slots,fish,Object.keys(u),rounds.some(function(rd){return rd.some(function(m){return m.g.length})})]);
  if(!force&&sig===fsig)return;fsig=sig;
  var ae=document.activeElement,keep=ae&&ae.dataset&&ae.dataset.owner?ae.dataset.owner:null;
  var box=$('#fp');box.innerHTML='';
- var ps=players();
+ var ps=players(),started=rounds.some(function(rd){return rd.some(function(m){return m.g.length})});
  if(!ps.length)box.append(el('span','gc','Tambahkan peserta dulu.'));
  ps.forEach(function(p){
-  var list=fishOf(p),c=el('div','fc');
-  c.append((function(){var h=el('h3','',p);h.append(el('small','',list.length+' ikan'));return h})());
-  var row=el('div','row'),inp=el('input');inp.placeholder='Nama ikan (boleh banyak, pisah koma)';inp.setAttribute('aria-label','Tambah ikan '+p);inp.dataset.owner=p;
-  var go=el('button','btn main','Tambah');
+  var list=fishOf(p),c=el('div','fc'),hd=el('div','fh');
+  hd.append(el('b','',p),el('small','',list.length+' ikan'));
+  var inp=el('input');inp.placeholder='tambah ikan, pisah koma';inp.setAttribute('aria-label','Tambah ikan '+p);inp.dataset.owner=p;
+  var go=el('button','btn main','+');go.setAttribute('aria-label','Tambah ikan '+p);
   var doAdd=function(){addFish(p,inp.value);refresh()};
   go.onclick=doAdd;inp.addEventListener('keydown',function(e){if(e.key==='Enter')doAdd()});
-  row.append(inp,go);c.append(row);
+  hd.append(inp,go);
+  if(!started){var xb=el('button','x','×');xb.title='Hapus peserta';xb.setAttribute('aria-label','Hapus peserta '+p);xb.onclick=function(){var l=slots.filter(function(z){return z&&z!==p});slots=l.concat(new Array(16-l.length).fill(null));delete fish[p];refresh()};hd.append(xb)}
+  c.append(hd);
+  var ch=el('div','chips'),ORD=['',CATS[0],CATS[1],CATS[2]],TAG={'':'','SC rarity 1-5m':'1-5','SC rarity 5-10m':'5-10','Forgotten':'F'};
   list.forEach(function(f){
-   var isUsed=!!u[f.id],r=el('div','fr'+(isUsed?' u':''));
-   r.append(el('span','fn',f.n));
-   var s=el('select');s.setAttribute('aria-label','Rarity '+f.n+' milik '+p);s.disabled=isUsed;
-   var o0=el('option','','Pilih rarity');o0.value='';s.append(o0);
-   CATS.forEach(function(k){var o=el('option','',k);o.value=k;if(f.c===k)o.selected=true;s.append(o)});
-   s.addEventListener('change',function(){f.c=s.value;refresh()});
-   var x=el('button','x','×');x.setAttribute('aria-label','Hapus '+f.n);x.disabled=isUsed;
+   var isUsed=!!u[f.id],ri=ORD.indexOf(f.c);if(ri<0)ri=0;
+   var cp=el('span','chip r'+ri+(isUsed?' u':'')),nb=el('button','cn',f.n+' ');
+   if(TAG[f.c])nb.append(el('small','',TAG[f.c]));
+   nb.title=isUsed?'Sudah dipakai':'Klik untuk ganti rarity';nb.disabled=isUsed;
+   nb.setAttribute('aria-label',f.n+', rarity '+(ORD[ri]||'bebas')+(isUsed?', sudah dipakai':', klik untuk ganti'));
+   nb.onclick=function(){f.c=ORD[(ri+1)%ORD.length];refresh()};
+   var x=el('button','cx','×');x.setAttribute('aria-label','Hapus '+f.n);x.disabled=isUsed;
    x.onclick=function(){fish[p]=fish[p].filter(function(z){return z.id!==f.id});refresh()};
-   r.append(s,x);c.append(r);
+   cp.append(nb,x);ch.append(cp);
   });
+  c.append(ch);
   box.append(c);
  });
  if(keep){var n=box.querySelector('input[data-owner]');var all=box.querySelectorAll('input[data-owner]');for(var i=0;i<all.length;i++)if(all[i].dataset.owner===keep){all[i].focus();break}}
 }
 
 function render(){
- var S=stats(),names=Object.keys(S.p),champ=rounds[3][0].w,third=rounds[4][0].w;
- renderBig();renderToday();renderFish();
- $('#st').textContent=names.length+' / 16 peserta · '+S.played+' / 16 pertandingan';
- var ch=$('#ch');ch.textContent='';
- if(champ){ch.append('Juara: ');ch.append(el('span','',champ))}
- if(third)ch.append(' · Juara 3: '+third);
- var sb=$('#sb');sb.innerHTML='';
- if(!names.length)sb.append(el('span','','Belum ada peserta.'));
- names.sort(function(a,b){return S.p[b].w-S.p[a].w||a.localeCompare(b)}).forEach(function(n){
-  var x=S.p[n],d=el('div','pl'+(x.st==='Juara'?' champ-p':x.st==='Gugur'?' out':''));
-  d.append(el('b','',n),el('small','',x.w+' menang · '+x.st));sb.append(d);
- });
+ renderBig();renderFish();
  var started=rounds.some(function(rd){return rd.some(function(m){return m.g.length})});
  var br=$('#br');br.innerHTML='';var last=null;
  rounds.forEach(function(rd,r){

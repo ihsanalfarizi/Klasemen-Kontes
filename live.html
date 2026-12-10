@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Papan Skor Live</title>
+<meta name="claude:search" content="Tampilan live papan skor turnamen 16 peserta. Menampilkan babak, game berjalan, skor dan ikan kedua pemain. Hanya baca, untuk layar siaran atau OBS.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1c1b;--card:#162a28;--ink:#e6efec;--mute:#8aa39f;--line:#2f4946;--accent:#ff7a52;--win:#e6efec;--wint:#0e1c1b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5;padding:16px}
+body.transparan{background:transparent}
+#big{max-width:1200px;margin:0 auto;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:16px}
+.transparan #big{background:rgba(22,42,40,.92)}
+.bt{font-size:clamp(14px,2vw,18px);color:var(--mute);font-weight:600;text-align:center;margin-bottom:8px;min-height:1.5em}
+.rar{display:flex;justify-content:center;margin-bottom:10px;min-height:32px;align-items:center}
+.rt{border:1px solid var(--line);border-radius:999px;padding:2px 18px;font-size:clamp(14px,2vw,18px);font-weight:700;color:var(--mute)}
+.rt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bg{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.bp{border:1px solid var(--line);border-radius:12px;text-align:center;background:var(--bg);min-width:0;min-height:130px;padding:10px;display:flex;flex-direction:column;justify-content:center}
+.bp.bw{background:var(--win);color:var(--wint)}
+.bn{font-size:clamp(14px,2.5vw,22px);font-weight:800;overflow-wrap:anywhere;min-height:1.4em;margin-bottom:4px;color:var(--mute)}
+.bp.bw .bn{color:var(--wint)}
+.bs{font-size:clamp(36px,7vw,64px);font-weight:800;line-height:1;color:var(--accent)}
+.bf{margin-top:6px;font-size:clamp(14px,2.2vw,20px);font-weight:700;line-height:1.2;overflow-wrap:anywhere;min-height:1.3em}
+.bf.empty{color:var(--mute);font-weight:400}
+.bp.bw .bs,.bp.bw .bf{color:var(--wint)}
+.bv{font-weight:800;color:var(--mute);font-size:clamp(16px,2.5vw,24px)}
+</style>
+</head>
+<body>
+<section id="big" aria-live="polite" aria-label="Papan skor pertandingan"></section>
+<script>
+var KEY='bagan16-live',last='';
+if(/transparan/.test(location.search))document.body.className='transparan';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function draw(o){
+ var box=document.getElementById('big');box.innerHTML='';
+ var has=o&&o.has;
+ box.append(el('div','bt',has?o.title:'Belum ada pertandingan dipilih'));
+ var rb=el('div','rar');rb.append(el('span','rt'+(has&&o.on?' on':''),has?o.label:'—'));box.append(rb);
+ var g=el('div','bg');
+ ['a','b'].forEach(function(k,i){
+  var p=has?o[k]:null,c=el('div','bp'+(p&&p.w?' bw':''));
+  c.append(el('div','bn',p?p.n:''),el('div','bs',p?String(p.s):'0'),el('div','bf'+(p&&p.f?'':' empty'),p&&p.f?p.f:'—'));
+  g.append(c);if(i===0)g.append(el('div','bv','VS'));
+ });
+ box.append(g);
+}
+function read(){
+ var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+ if(raw===last)return;last=raw;
+ var o=null;try{o=JSON.parse(raw||'null')}catch(e){}
+ draw(o);
+}
+window.addEventListener('storage',function(e){if(e.key===KEY)read()});
+setInterval(read,1000);
+draw(null);read();
+</script>
+</body>
+</html>
