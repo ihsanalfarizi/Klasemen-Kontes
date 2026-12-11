@@ -447,6 +447,53 @@ svg.lines .dot{filter:drop-shadow(0 0 4px #ff7a3a)}
 .round:nth-child(1) h3{font-size:13.5px;letter-spacing:.03em;gap:6px;padding:5px 14px 5px 9px}
 .round:nth-child(2) h3{font-size:14.5px;letter-spacing:.04em;gap:6px;padding:5px 14px 5px 9px}
 @keyframes vsp{0%,100%{color:#fff}50%{color:#ff8a96}}
+
+/* ===== UCHIHA OBITO: LOGO DI TENGAH + SEMUA BAGIAN BERTEMA ===== */
+.uh{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 14px;text-align:center}
+.uh-logo{width:84px;height:104px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'%3E%3Ccircle cx='50' cy='46' r='40' fill='%23d0112b' stroke='%2312020a' stroke-width='3'/%3E%3Ccircle cx='50' cy='46' r='13' fill='%23f1e6e0'/%3E%3Cpath d='M50 6 A40 40 0 0 1 90 46 L63 46 A13 13 0 0 0 50 33 Z' fill='%2312020a' opacity='.25'/%3E%3Crect x='44' y='86' width='12' height='38' rx='6' fill='%23f1e6e0' stroke='%2312020a' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 14px rgba(224,23,47,.65))}
+.uh-row{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;max-width:560px}
+.uh-row i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#d0112b 40%,#f1e6e0)}
+.uh-row i:last-child{transform:scaleX(-1)}
+.uh h1{margin:0;font-family:var(--disp);font-style:italic;font-weight:800;font-size:clamp(24px,4.5vw,38px);letter-spacing:.16em;color:#fff;text-shadow:0 2px 0 #12020a,0 0 18px rgba(224,23,47,.7);white-space:nowrap}
+/* logo Kamui (Obito) di tengah bagan */
+.bracket::before{content:"";position:absolute;left:50%;top:50%;right:auto;width:440px;height:440px;margin:-220px 0 0 -220px;font-size:0;opacity:.15;filter:drop-shadow(0 0 24px rgba(224,23,47,.6));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='19' fill='%23d0112b' stroke='%2312020a' stroke-width='1.4'/%3E%3Ccircle r='16.2' fill='none' stroke='%2312020a' stroke-width='.5'/%3E%3Cpath transform='rotate%280%29' d='M0%2C-3.4 C-3%2C-6 -4%2C-9.5 -1.5%2C-12.5 C1.5%2C-15.5 7%2C-14.5 8.5%2C-10.5 C6.2%2C-12.8 3%2C-12.2 2%2C-9.8 C1%2C-7.5 2.2%2C-5.2 0%2C-3.4 Z' fill='%2312020a'/%3E%3Cpath transform='rotate%28120%29' d='M0%2C-3.4 C-3%2C-6 -4%2C-9.5 -1.5%2C-12.5 C1.5%2C-15.5 7%2C-14.5 8.5%2C-10.5 C6.2%2C-12.8 3%2C-12.2 2%2C-9.8 C1%2C-7.5 2.2%2C-5.2 0%2C-3.4 Z' fill='%2312020a'/%3E%3Cpath transform='rotate%28240%29' d='M0%2C-3.4 C-3%2C-6 -4%2C-9.5 -1.5%2C-12.5 C1.5%2C-15.5 7%2C-14.5 8.5%2C-10.5 C6.2%2C-12.8 3%2C-12.2 2%2C-9.8 C1%2C-7.5 2.2%2C-5.2 0%2C-3.4 Z' fill='%2312020a'/%3E%3Ccircle r='3.6' fill='%2312020a'/%3E%3Ccircle r='1.5' fill='%23d0112b'/%3E%3C/svg%3E") center/contain no-repeat;animation:kspin 70s linear infinite;pointer-events:none;z-index:0}
+@keyframes kspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bracket::before{animation:none}}
+/* papan skor */
+.bt{color:var(--bone)}
+.bv{color:#ff6a1a;text-shadow:0 0 12px rgba(255,106,26,.6)}
+.rt{border-color:rgba(241,230,224,.4);color:#f3c2c9}
+.rt.on{background:linear-gradient(90deg,#e0172f,#8a0719);border-color:transparent;color:#fff;box-shadow:0 0 12px rgba(224,23,47,.6)}
+.bg .bp:last-child{--sc:#f1e6e0;border-color:rgba(241,230,224,.55);background:linear-gradient(270deg,#30303a,#0b0b10);box-shadow:inset 0 0 28px rgba(0,0,0,.6)}
+.bg .bp.bw:first-child{background:linear-gradient(135deg,#e0172f,#8a0719);border-color:var(--bone);box-shadow:0 0 24px rgba(224,23,47,.8)}
+.bg .bp.bw:last-child{background:linear-gradient(135deg,#454552,#13131a);border-color:var(--bone);box-shadow:0 0 24px rgba(241,230,224,.45)}
+#big.wa{background:linear-gradient(#8a0719,#3a030a) padding-box,linear-gradient(#e0172f,#e0172f) border-box;box-shadow:0 0 28px rgba(224,23,47,.7)}
+#big.wb{background:linear-gradient(#2a2a33,#0a0a0f) padding-box,linear-gradient(#f1e6e0,#f1e6e0) border-box;box-shadow:0 0 28px rgba(241,230,224,.4)}
+/* kontrol */
+.pick{border-color:rgba(208,17,43,.6);background:rgba(208,17,43,.1)}
+.pick:nth-child(2){border-color:rgba(241,230,224,.45);background:rgba(241,230,224,.06)}
+.gm .pick .btn.add{color:#ff9a4a;border-color:#ff6a1a;background:rgba(255,106,26,.14)}
+.gm .pick .btn.add:hover:not(:disabled){background:rgba(255,106,26,.3);box-shadow:0 0 14px rgba(255,106,26,.5)}
+.gm .pick .btn.add.hot{background:linear-gradient(135deg,#ff6a1a,#ffa63a);color:#2a0408;animation:hotu 1.6s ease-in-out infinite}
+@keyframes hotu{0%,100%{box-shadow:0 0 0 0 rgba(255,106,26,.55)}50%{box-shadow:0 0 0 7px rgba(255,106,26,0)}}
+.gl{color:var(--bone)}.gf{color:#ff5a6a}#msg,.note{color:#ffb38a}#pmsg{color:#ff8a96}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:#ff9a4a}
+/* rarity ikan */
+.chip.r1,.legend i.r1{border-color:#f1e6e0}.chip.r1{background:rgba(241,230,224,.14)}
+.chip.r2,.legend i.r2{border-color:#ff9a3a}.chip.r2{background:rgba(255,154,58,.18)}
+.chip.r3,.legend i.r3{border-color:#ff3b4f}.chip.r3{background:rgba(255,59,79,.2)}
+/* hiasan */
+summary::before{content:"";display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='19' fill='%23d0112b' stroke='%2312020a' stroke-width='1.6'/%3E%3Ccircle r='13.2' fill='none' stroke='%2312020a' stroke-width='.9'/%3E%3Cg transform='rotate%280%29'%3E%3Ccircle cx='0' cy='-9.6' r='2.7' fill='%2312020a'/%3E%3Cpath d='M-2.4%2C-8.6 Q-7.2%2C-5.2 -3.6%2C-1.6 Q-5.2%2C-5.6 -1.4%2C-7.6 Z' fill='%2312020a'/%3E%3C/g%3E%3Cg transform='rotate%28120%29'%3E%3Ccircle cx='0' cy='-9.6' r='2.7' fill='%2312020a'/%3E%3Cpath d='M-2.4%2C-8.6 Q-7.2%2C-5.2 -3.6%2C-1.6 Q-5.2%2C-5.6 -1.4%2C-7.6 Z' fill='%2312020a'/%3E%3C/g%3E%3Cg transform='rotate%28240%29'%3E%3Ccircle cx='0' cy='-9.6' r='2.7' fill='%2312020a'/%3E%3Cpath d='M-2.4%2C-8.6 Q-7.2%2C-5.2 -3.6%2C-1.6 Q-5.2%2C-5.6 -1.4%2C-7.6 Z' fill='%2312020a'/%3E%3C/g%3E%3Ccircle r='3' fill='%2312020a'/%3E%3C/svg%3E") center/contain no-repeat}
+html{scrollbar-color:#a30d22 #1a0408}
+::selection{background:#d0112b;color:#fff}
+.scroll{scrollbar-color:#a30d22 #1a0408}
+.fb{letter-spacing:.06em;font-size:14px;gap:6px;padding:5px 4px}.match.final.champ .fb{font-size:14.5px}
+.uh{display:none!important}
+
+/* PAPAN SKOR: KIRI MERAH, KANAN BIRU */
+.bg .bp:last-child{--sc:#4aa3ff;border-color:#3d8bff;background:linear-gradient(270deg,#0b46b5,#06102e);box-shadow:inset 0 0 28px rgba(61,139,255,.4)}
+.bg .bp.bw:last-child{background:linear-gradient(135deg,#3d9bff,#0b46b5);border-color:var(--bone);box-shadow:0 0 24px rgba(61,139,255,.8)}
+#big.wb{background:linear-gradient(#0b46b5,#06205c) padding-box,linear-gradient(#3d8bff,#3d8bff) border-box;box-shadow:0 0 28px rgba(61,139,255,.7)}
 </style>
 </head>
 <body>
