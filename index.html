@@ -900,14 +900,16 @@ function pisahSave(){try{localStorage.setItem(PKEY,JSON.stringify([$('#pa').valu
 (function(){var v=['Upi','Zul, Vivi, Don, Zhoriikhlas'];try{var d=JSON.parse(localStorage.getItem(PKEY)||'null');if(d)v=d}catch(e){}$('#pa').value=v[0];$('#pb').value=v[1]})();
 $('#pa').addEventListener('input',pisahSave);$('#pb').addEventListener('input',pisahSave);
 $('#shuf').onclick=function(){
- var src=slots.filter(Boolean),n=src.length,ord=[0,4,2,6,1,5,3,7],ns,k,tries=0,ok=false;
+ var src=slots.filter(Boolean),n=src.length,ord,sd,ns,k,tries=0,ok=false;
  do{
   var l=src.slice();
   for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}
   /* sebar: tiap pertandingan diisi 1 orang dulu, sisanya jadi pasangan; slot kosong = BYE (langsung maju) */
+  ord=[0,1,2,3,4,5,6,7];for(k=7;k>0;k--){var q=Math.floor(Math.random()*(k+1)),tm=ord[k];ord[k]=ord[q];ord[q]=tm}
+  sd=ord.map(function(){return Math.random()<.5?0:1});
   ns=new Array(16).fill(null);
-  for(k=0;k<n&&k<8;k++)ns[2*ord[k]]=l[k];
-  for(k=8;k<n;k++)ns[2*ord[k-8]+1]=l[k];
+  for(k=0;k<n&&k<8;k++)ns[2*ord[k]+sd[k]]=l[k];
+  for(k=8;k<n;k++)ns[2*ord[k-8]+1-sd[k-8]]=l[k];
   ok=!pisahOk(ns).length;
  }while(!ok&&++tries<3000);
  slots=ns;seeded=true;resetWin();
