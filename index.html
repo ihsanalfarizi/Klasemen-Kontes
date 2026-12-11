@@ -494,8 +494,6 @@ html{scrollbar-color:#a30d22 #1a0408}
 .bg .bp:last-child{--sc:#4aa3ff;border-color:#3d8bff;background:linear-gradient(270deg,#0b46b5,#06102e);box-shadow:inset 0 0 28px rgba(61,139,255,.4)}
 .bg .bp.bw:last-child{background:linear-gradient(135deg,#3d9bff,#0b46b5);border-color:var(--bone);box-shadow:0 0 24px rgba(61,139,255,.8)}
 #big.wb{background:linear-gradient(#0b46b5,#06205c) padding-box,linear-gradient(#3d8bff,#3d8bff) border-box;box-shadow:0 0 28px rgba(61,139,255,.7)}
-#pmsg{display:none!important}
-.fc.emp{opacity:.5;border-style:dashed}.fc.emp .fno{background:#3a0a14;color:#f3c2c9}.fc.emp b{width:auto;font-weight:400;font-style:italic}
 </style>
 </head>
 <body>
@@ -735,7 +733,7 @@ function renderFish(force){
  var ps=players(),started=rounds.some(function(rd){return rd.some(function(m){return m.g.length})});
  if(!ps.length)box.append(el('span','gc','Tambahkan peserta dulu.'));
  slots.forEach(function(p,si){
-  if(!p){if(!ps.length)return;var ec=el('div','fc emp');ec.append(el('span','fno',String(si+1)),el('b','','— kosong —'));box.append(ec);return}
+  if(!p)return;
   var list=fishOf(p),c=el('div','fc'),full=list.length>=FMAX;
   var nm=el('b','',p);nm.title=p;
   c.append(el('span','fno',String(si+1)),nm,el('small','',list.length+'/'+FMAX));
@@ -888,28 +886,26 @@ function resetWin(){rounds.forEach(function(rd){rd.forEach(function(m){m.g=[];m.
 $('#add').onclick=add;
 $('#nm').addEventListener('keydown',function(e){if(e.key==='Enter')add()});
 /* PISAH BAGAN: kelompok 1 vs kelompok 2 wajib beda bagan (1-8 / 9-16) */
-var PKEY='bagan16-pisah2';
+var PKEY='bagan16-pisah3';
 function grp(id){return $(id).value.split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean)}
 function pisahOk(ns){
  var a=grp('#pa'),b=grp('#pb'),h=function(nm){for(var i=0;i<16;i++)if(ns[i]&&ns[i].toLowerCase()===nm)return i<8?'A':'B';return null},bad=[];
  a.forEach(function(x){b.forEach(function(y){var hx=h(x),hy=h(y);if(hx&&hx===hy)bad.push(x+' & '+y)})});
  return bad;
 }
-function pisahCek(){var b=pisahOk(slots);return b.length?'⚠ Satu bagan: '+b.join(', ')+'. Klik Acak posisi atau geser manual.':''}
+function pisahCek(){return ''}
 function pisahSave(){try{localStorage.setItem(PKEY,JSON.stringify([$('#pa').value,$('#pb').value]))}catch(e){}render()}
-(function(){var v=['Upi','Zul, Vivi, Don, Zhoriikhlas'];try{var d=JSON.parse(localStorage.getItem(PKEY)||'null');if(d)v=d}catch(e){}$('#pa').value=v[0];$('#pb').value=v[1]})();
+(function(){var v=['Upi','Zul, Vivi, Don, Zhoriikhlas, Jumasa Family'];try{var d=JSON.parse(localStorage.getItem(PKEY)||'null');if(d)v=d;else{/* pindahkan daftar lama sekali saja, tambah Jumasa Family */var o=JSON.parse(localStorage.getItem('bagan16-pisah2')||'null');if(o){v=o;if(!/jumasa family/i.test(v[1]))v[1]=v[1]?v[1]+', Jumasa Family':'Jumasa Family'}}}catch(e){}$('#pa').value=v[0];$('#pb').value=v[1]})();
 $('#pa').addEventListener('input',pisahSave);$('#pb').addEventListener('input',pisahSave);
 $('#shuf').onclick=function(){
- var src=slots.filter(Boolean),n=src.length,ord,sd,ns,k,tries=0,ok=false;
+ var src=slots.filter(Boolean),n=src.length,ord=[0,4,2,6,1,5,3,7],ns,k,tries=0,ok=false;
  do{
   var l=src.slice();
   for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}
   /* sebar: tiap pertandingan diisi 1 orang dulu, sisanya jadi pasangan; slot kosong = BYE (langsung maju) */
-  ord=[0,1,2,3,4,5,6,7];for(k=7;k>0;k--){var q=Math.floor(Math.random()*(k+1)),tm=ord[k];ord[k]=ord[q];ord[q]=tm}
-  sd=ord.map(function(){return Math.random()<.5?0:1});
   ns=new Array(16).fill(null);
-  for(k=0;k<n&&k<8;k++)ns[2*ord[k]+sd[k]]=l[k];
-  for(k=8;k<n;k++)ns[2*ord[k-8]+1-sd[k-8]]=l[k];
+  for(k=0;k<n&&k<8;k++)ns[2*ord[k]]=l[k];
+  for(k=8;k<n;k++)ns[2*ord[k-8]+1]=l[k];
   ok=!pisahOk(ns).length;
  }while(!ok&&++tries<3000);
  slots=ns;seeded=true;resetWin();
