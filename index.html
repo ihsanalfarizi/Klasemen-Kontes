@@ -211,6 +211,30 @@ svg.lines .dot{filter:drop-shadow(0 0 6px #ffc93c) drop-shadow(0 0 3px #fff)}
 .legend{font-size:12px;color:var(--mute);margin:6px 0 0}
 .legend i{font-style:normal;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin:0 2px}
 .legend i.r1{border-color:#4aa3ff}.legend i.r2{border-color:#e6b422}.legend i.r3{border-color:#b06cff}
+
+/* BAGAN BLOOD MOON: semua warna bagan merah darah */
+.round,.round:nth-child(1),.round:nth-child(2),.round:nth-child(3){--ac:255,32,56}
+.round:nth-child(2){--ac:224,24,48}
+.round:nth-child(3){--ac:196,16,40}
+.round:nth-child(4){--ac:255,201,60}
+.third-wrap{--ac:170,40,40}
+.scroll{background:radial-gradient(80% 70% at 85% 10%,rgba(160,8,28,.35),transparent 70%);border-radius:14px}
+.round h3,.third-wrap h3{background:linear-gradient(90deg,rgba(var(--ac),.45),rgba(60,0,8,.55));text-shadow:0 0 10px rgba(255,32,56,.95)}
+.match{background:linear-gradient(150deg,rgba(var(--ac),.22),rgba(23,1,4,.96) 60%);border-color:rgba(var(--ac),.75)}
+.sl{border-top-color:rgba(163,22,42,.7)}
+.sl.win{background:linear-gradient(90deg,#ff2038,#8c0719,#ff2038);background-size:200% 100%}
+.sl.empty .slot{color:#c98a90}
+.sc{color:#ffc93c}
+.x:hover{color:#ff4560}
+.bracket::before{filter:drop-shadow(0 0 28px rgba(255,32,56,.95));opacity:.18}
+.bracket::after{background-image:radial-gradient(circle,rgba(255,200,205,.9) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,32,56,.9) 0 1.4px,transparent 2px),radial-gradient(circle,rgba(255,120,130,.9) 0 1.2px,transparent 1.8px)}
+svg.lines .glow{filter:drop-shadow(0 0 6px rgba(255,32,56,.9))}
+svg.lines .dot{filter:drop-shadow(0 0 6px #ff2038) drop-shadow(0 0 3px #fff)}
+.match.final{background:linear-gradient(180deg,rgba(110,6,22,.96),rgba(23,1,4,.97))}
+.ha .hl{border-color:#ff7a88;background:rgba(255,122,136,.14)}
+.hb .hl{border-color:#ff2038;background:rgba(255,32,56,.22)}
+.fc .fno{background:linear-gradient(135deg,#ff2038,#8c0719)}
+.hl{display:none}
 </style>
 </head>
 <body>
@@ -546,7 +570,7 @@ function drawLines(){
  svg.setAttribute('class','lines');svg.setAttribute('aria-hidden','true');
  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.appendChild(defs);
  var still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
- var ACC=['61,139,255','176,108,255','255,70,120','255,201,60','205,140,70'];
+ var ACC=['255,32,56','224,24,48','196,16,40','255,201,60','170,40,40'];
  function pt(b,side){var q=b.getBoundingClientRect();return{x:(side==='r'?q.right:q.left)-b0.left,y:q.top+q.height/2-b0.top}}
  function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
  function link(sb,tb,ci,ti,lit,third){
